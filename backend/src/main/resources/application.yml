@@ -1,0 +1,114 @@
+spring:
+  application:
+    name: streaming-platform
+  profiles:
+    default: local
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      properties:
+        spring.json.add.type.headers: false
+    consumer:
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      properties:
+        spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JsonDeserializer
+        spring.json.trusted.packages: com.portfolio.streamingplatform.shared.events
+    listener:
+      ack-mode: record
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 2GB
+      max-request-size: 2GB
+
+server:
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+    accept-count: 100
+    max-connections: 8192
+    connection-timeout: 5s
+    keep-alive-timeout: 20s
+  error:
+    include-message: never
+  compression:
+    enabled: true
+    mime-types: application/json,application/xml,text/html,text/xml,text/plain,text/css,application/javascript,application/vnd.apple.mpegurl
+    min-response-size: 1KB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.portfolio.streamingplatform: INFO
+    org.springframework.web: INFO
+    org.springframework.kafka: INFO
+
+app:
+  security:
+    username: admin
+    password: ChangeMe123!
+    roles:
+      - ADMIN
+    allowed-origins:
+      - http://localhost:5173
+      - http://localhost:4173
+      - http://127.0.0.1:4173
+  encoding:
+    ffmpeg:
+      binary-path: ${FFMPEG_BINARY_PATH:ffmpeg}
+      working-root: ${java.io.tmpdir}/streaming-platform/encoding
+      segment-duration-seconds: 10
+      max-parallel-jobs: 2
+      queue-capacity: 25
+  rate-limiting:
+    login:
+      capacity: 5
+      refill-tokens: 5
+      refill-duration-minutes: 1
+    admin:
+      capacity: 20
+      refill-tokens: 20
+      refill-duration-minutes: 1
+  streaming:
+    cache-ttl: 55m
+    presigned-url-ttl: 60m
+    segment-cache-ttl: 5m
+    playlist-response-cache-ttl: 30s
+    segment-response-cache-ttl: 5m
+  kafka:
+    topics:
+      video-uploaded: video.uploaded
+      video-uploaded-partitions: 3
+      video-uploaded-replicas: 1
+      video-encoded: video.encoded
+      video-encoded-partitions: 3
+      video-encoded-replicas: 1
+  storage:
+    s3:
+      bucket: streaming-platform-videos
+      region: us-east-1
+      raw-videos-prefix: raw
+      encoded-videos-prefix: hls
+      path-style-access-enabled: true

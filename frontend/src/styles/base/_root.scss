@@ -1,0 +1,12 @@
+﻿body {
+  font-family: var(--font-body);
+  color: var(--color-text-strong);
+  background:
+    radial-gradient(circle at top, rgba(138, 92, 255, 0.22), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(95, 43, 216, 0.2), transparent 30%),
+    linear-gradient(180deg, #040309 0%, #07050d 48%, #06040a 100%);
+}
+
+#root {
+  min-height: 100vh;
+}

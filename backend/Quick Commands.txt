@@ -1,0 +1,6 @@
+cd "C:\Users\MuhammadSaqibSaifUrR\Documents\Netflix streaming platform"
+docker compose up -d
+
+docker compose ps
+docker logs streaming-kafka --tail 100
+netstat -ano | findstr :9092

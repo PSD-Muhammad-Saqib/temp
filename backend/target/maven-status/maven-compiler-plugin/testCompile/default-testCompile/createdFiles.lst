@@ -1,0 +1,6 @@
+com\portfolio\streamingplatform\video\application\VideoUploadServiceTest.class
+com\portfolio\streamingplatform\content\application\ContentServiceTest.class
+com\portfolio\streamingplatform\streaming\application\StreamingServiceTest.class
+com\portfolio\streamingplatform\streaming\infrastructure\messaging\KafkaVideoEncodedListenerTest.class
+com\portfolio\streamingplatform\encoding\application\EncodingWorkflowServiceTest.class
+com\portfolio\streamingplatform\shared\infrastructure\messaging\kafka\VideoEventKafkaBridgeTest.class

@@ -1,0 +1,6 @@
+C:\Users\MuhammadSaqibSaifUrR\Documents\Netflix streaming platform\src\test\java\com\portfolio\streamingplatform\content\application\ContentServiceTest.java
+C:\Users\MuhammadSaqibSaifUrR\Documents\Netflix streaming platform\src\test\java\com\portfolio\streamingplatform\encoding\application\EncodingWorkflowServiceTest.java
+C:\Users\MuhammadSaqibSaifUrR\Documents\Netflix streaming platform\src\test\java\com\portfolio\streamingplatform\shared\infrastructure\messaging\kafka\VideoEventKafkaBridgeTest.java
+C:\Users\MuhammadSaqibSaifUrR\Documents\Netflix streaming platform\src\test\java\com\portfolio\streamingplatform\streaming\application\StreamingServiceTest.java
+C:\Users\MuhammadSaqibSaifUrR\Documents\Netflix streaming platform\src\test\java\com\portfolio\streamingplatform\streaming\infrastructure\messaging\KafkaVideoEncodedListenerTest.java
+C:\Users\MuhammadSaqibSaifUrR\Documents\Netflix streaming platform\src\test\java\com\portfolio\streamingplatform\video\application\VideoUploadServiceTest.java
